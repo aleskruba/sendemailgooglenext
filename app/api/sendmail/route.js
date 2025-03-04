@@ -9,12 +9,12 @@ export async function POST(req) {
   try {
     const data = await req.json();
 
-    const { emails, link, message } = data;  // Get the emails array from the request
+    const { emails, link, message,subject } = data;  // Get the emails array from the request
 
     console.log(data);
 
     // Validate required fields
-    if (!emails || !Array.isArray(emails) || emails.length === 0 || !message || message.trim() === "" || link.trim() === "") {
+    if (!emails || !Array.isArray(emails) || emails.length === 0 || !message || message.trim() === "" || link.trim() === "" || subject.trim() === "") {
       return NextResponse.json({ message: "Emails and message are required" }, { status: 400 });
     }
 
@@ -36,29 +36,71 @@ export async function POST(req) {
           from: process.env.EMAIL_SERVER_USER, // Use the authenticated user's email
           to: email, // Recipient address
           replyTo: process.env.EMAIL_SERVER_USER, // Reply-To address
-          subject: `New message from Aleš - Test your Czech knowledge!`, // Fixed subject line
+          subject: `Nuevo boletín - ${subject}`, // Fixed subject line
           text: `${message}`, // Plain text message
           html: `
-            <html>
-              <body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
-                <div style="background-color: #ffffff; padding: 20px; max-width: 600px; margin: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-                  <h1 style="color: #333333;">Test Your Czech Language Knowledge</h1>
-                  <p style="color: #666666;">We have a new quiz to test your Czech language skills. Click the button below to start the quiz and see how much you've learned!</p>
-                  <h1> ${message} -  </h1>  <h1> ${link}  </h1> 
-                  <p style="font-size: 16px; color: #333333;">
-                    Take the quiz and challenge yourself! Our quiz covers a range of topics, from basic greetings to more complex phrases. Are you ready to test your knowledge?
-                  </p>
-                  
-                  <a href="https://your-quiz-link.com" style="display: inline-block; padding: 14px 30px; margin-top: 20px; background-color: #ff6347; color: #ffffff; text-decoration: none; font-weight: bold; border-radius: 4px; text-align: center;">Take the Quiz</a>
-                  
-                  <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eeeeee;">
-                  
-                  <p style="font-size: 14px; color: #888888;">If you no longer wish to receive these emails, please click the unsubscribe button below.</p>
-                  
-                  <a href="https://your-unsubscribe-link.com" style="display: inline-block; padding: 10px 20px; background-color: #e74c3c; color: #ffffff; text-decoration: none; border-radius: 4px;">Unsubscribe</a>
-                </div>
-              </body>
-            </html>
+        
+<html>
+  <body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 0; padding: 0;">
+    <div style="background-color: #ffffff; padding: 30px; max-width: 600px; margin: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); text-align: center;">
+      
+      <h1 style="color: #333333; font-size: 24px;">
+        <span style="color:#0073e6;">Čeština</span> s  <span style="color: #d32f2f;">Alešem </span>
+      </h1>
+
+      <p style="color: #666666; font-size: 16px;">
+        ¡Hola, te deseo un hermoso día! / Ahoj, přeji ti krásný den!
+      </p>
+
+      <p style="font-size: 16px; color: #333333;">
+        Te envío un boletín que te ayudará a practicar el idioma checo.<br>
+        Posílám vám newsletter, který vám pomůže procvičit češtinu.
+      </p>
+      
+      <h2 style="color: #444; font-size: 20px; font-weight: bold; margin-bottom: 10px;">
+        ${message}
+      </h2>
+      
+      <p style="font-size: 16px; color: #333333;">
+        Más información en el siguiente enlace: <br>
+        Více se dozvíte na tomto odkazu: 
+      </p>
+  
+      <a href="${link}" target="_blank" style="color: #0073e6; text-decoration: none; font-weight: bold; font-size: 16px;">
+        haz clic aquí / klikněte zde
+      </a>
+  
+      <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eeeeee;">
+  
+      <p style="font-size: 14px; color: #888888;">
+        Puedes encontrar más lecciones y exámenes en / Více lekcí a testů najdete na <br>
+        <a href="https://aprendercheco.com" target="_blank" style="color: #0073e6; text-decoration: none; font-weight: bold;">www.aprendercheco.com</a>
+      </p>
+  
+      <p style="font-size: 14px; color: #888888;">
+        Si ya no desea recibir estos correos electrónicos, puede cancelar la suscripción aquí: 
+      </p>
+
+      <a href=https://aprendercheco.com/unsubscribe?email=${email}"" target="_blank"
+        style="display: inline-block; padding: 12px 24px; background-color: #d32f2f; color: #ffffff; text-decoration: none; font-weight: bold; border-radius: 4px; margin-top: 10px;">
+        Cancelar suscripción
+      </a>
+      
+      <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eeeeee;">
+
+      <p style="font-size: 12px; color: #888888; text-align: left;">
+        Este correo electrónico se envía a suscriptores de <strong>Aprender Checo</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br>
+        Tento e-mail je zasílán odběratelům <strong>Aprender Checo</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
+      </p>
+      
+      <p style="font-size: 12px; color: #888888; text-align: left;">
+        De acuerdo con el <strong>Reglamento General de Protección de Datos (GDPR)</strong>, respetamos su privacidad y sus datos personales nunca serán compartidos con terceros.
+        <br>V souladu s <strong>Obecným nařízením o ochraně osobních údajů (GDPR)</strong> respektujeme vaše soukromí a vaše osobní údaje nebudou nikdy sdíleny s třetími stranami.
+      </p>
+    </div>
+  </body>
+</html>
+
           `,
         });
 

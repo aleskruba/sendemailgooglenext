@@ -11,6 +11,7 @@ function UserForm() {
     emails: [],
     link: "",
     message: "",
+    subject: "", // Add subject to the state
   };
 
   const [user, setUser] = useState(initialUser);
@@ -83,6 +84,9 @@ function UserForm() {
     if (!user.message.trim()) {
       newErrors.message = lang === 'en' ? 'Message cannot be empty.' : 'Zpráva nemůže být prázdná';
     }
+    if (!user.subject.trim()) { // Validate the subject field
+      newErrors.subject = lang === 'en' ? 'Subject cannot be empty.' : 'Předmět nemůže být prázdný';
+    }
     if (user.emails.length === 0 || user.emails.some((email) => !/^\S+@\S+\.\S+$/.test(email))) {
       newErrors.emails = lang === 'en' ? 'At least one valid email is required.' : 'Alespoň jeden platný email je požadován';
     }
@@ -104,6 +108,7 @@ function UserForm() {
             emails: user.emails,
             link: user.link,
             message: user.message,
+            subject: user.subject, // Include the subject in the request body
           }),
         });
 
@@ -115,6 +120,7 @@ function UserForm() {
               : "Vaše zpráva byla úspěšně odeslána!"
           );
           setUser(initialUser); // Reset form
+          
           setTimeout(() => setSuccessMessage(null), 3000);
         } else {
           alert(lang === "en" ? "Error sending email." : "Chyba při odesílání zprávy.");
@@ -129,14 +135,30 @@ function UserForm() {
   };
 
   return (
-    <>
+    <div className="flex gap-8">
+
+    
+   
+
+      <form className="space-y-6 w-[300px]" onSubmit={handleSubmitEmail}>
       {successMessage && (
         <div className="bg-green-700 text-gray-100 mt-4 text-center">
           {successMessage}
         </div>
       )}
+        <div>
+          <Label htmlFor="subject">{lang === 'en' ? 'Subject' : 'Předmět'}</Label>
+          <Input
+            id="subject"
+            name="subject"
+            value={user.subject}
+            onChange={onChangeHandler}
+            placeholder={lang === 'en' ? 'Enter the subject' : 'Zadejte předmět'}
+            maxLength={100}
+          />
+          {errors.subject && <span className="text-xs font-bold dark:text-red-400 text-red-700">{errors.subject}</span>}
+        </div>
 
-      <form className="space-y-6" onSubmit={handleSubmitEmail}>
         <div>
           <Label htmlFor="link">{lang === 'en' ? 'Link' : 'Odkaz'}</Label>
           <Input
@@ -168,7 +190,101 @@ function UserForm() {
           {lang === 'en' ? 'Send Message' : 'Odešli zprávu'}
         </Button>
       </form>
-    </>
+
+    
+      <div style={{ fontFamily: "Arial, sans-serif", backgroundColor: "#f9f9f9", margin: 0, padding: 0 }}>
+      <h1>{`Subject : Nuevo boletín - ${user.subject}`}</h1>
+      <div
+        style={{
+          backgroundColor: "#ffffff",
+          padding: "30px",
+          maxWidth: "600px",
+          margin: "auto",
+          borderRadius: "8px",
+          boxShadow: "0 4px 10px rgba(0, 0, 0, 0.1)",
+          textAlign: "center",
+        }}
+      >
+        <h1 style={{ color: "#333333", fontSize: "24px" }}>
+          <span style={{ color: "#0073e6" }}>Čeština</span> s{" "}
+          <span style={{ color: "#d32f2f" }}>Alešem </span>
+        </h1>
+
+        <p style={{ color: "#666666", fontSize: "16px" }}>
+          ¡Hola, te deseo un hermoso día! / Ahoj, přeji ti krásný den!
+        </p>
+
+        <p style={{ fontSize: "16px", color: "#333333" }}>
+          Te envío un boletín que te ayudará a practicar el idioma checo.<br />
+          Posílám vám newsletter, který vám pomůže procvičit češtinu.
+        </p>
+
+        <h2 style={{ color: "#444", fontSize: "20px", fontWeight: "bold", marginBottom: "10px" }}>
+          {user.message}
+        </h2>
+
+        <p style={{ fontSize: "16px", color: "#333333" }}>
+          Más información en el siguiente enlace: <br />
+          Více se dozvíte na tomto odkazu:
+        </p>
+
+        <a
+          href={user.link}
+          target="_blank"
+          style={{ color: "#0073e6", textDecoration: "none", fontWeight: "bold", fontSize: "16px" }}
+        >
+          haz clic aquí / klikněte zde
+        </a>
+
+        <hr style={{ marginTop: "30px", border: "0", borderTop: "1px solid #eeeeee" }} />
+
+        <p style={{ fontSize: "14px", color: "#888888" }}>
+          Puedes encontrar más lecciones y exámenes en / Více lekcí a testů najdete na <br />
+          <a
+            href="https://aprendercheco.com"
+            target="_blank"
+            style={{ color: "#0073e6", textDecoration: "none", fontWeight: "bold" }}
+          >
+            www.aprendercheco.com
+          </a>
+        </p>
+
+        <p style={{ fontSize: "14px", color: "#888888" }}>
+          Si ya no desea recibir estos correos electrónicos, puede cancelar la suscripción aquí:
+        </p>
+
+        <a
+          href={`https://aprendercheco.com/unsubscribe?email=`}
+          target="_blank"
+          style={{
+            display: "inline-block",
+            padding: "12px 24px",
+            backgroundColor: "#d32f2f",
+            color: "#ffffff",
+            textDecoration: "none",
+            fontWeight: "bold",
+            borderRadius: "4px",
+            marginTop: "10px",
+          }}
+        >
+          Cancelar suscripción
+        </a>
+
+        <hr style={{ marginTop: "30px", border: "0", borderTop: "1px solid #eeeeee" }} />
+
+        <p style={{ fontSize: "12px", color: "#888888", textAlign: "left" }}>
+          Este correo electrónico se envía a suscriptores de <strong>Aprender Checo</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br />
+          Tento e-mail je zasílán odběratelům <strong>Aprender Checo</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
+        </p>
+
+        <p style={{ fontSize: "12px", color: "#888888", textAlign: "left" }}>
+          De acuerdo con el <strong>Reglamento General de Protección de Datos (GDPR)</strong>, respetamos su privacidad y sus datos personales nunca serán compartidos con terceros.
+          <br />
+          V souladu s <strong>Obecným nařízením o ochraně osobních údajů (GDPR)</strong> respektujeme vaše soukromí a vaše osobní údaje nebudou nikdy sdíleny s třetími stranami.
+        </p>
+      </div>
+    </div>
+    </div>
   );
 }
 
