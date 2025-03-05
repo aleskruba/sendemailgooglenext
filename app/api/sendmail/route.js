@@ -48,7 +48,7 @@ export async function POST(req) {
         <span style="color:#0073e6;">Čeština</span> s  <span style="color: #d32f2f;">Alešem </span>
       </h1>
 
-      <p style="color: #666666; font-size: 16px;">
+      <p style="color: #666666; font-size: 16px; margin-bottom: 10px;">
         ¡Hola, te deseo un hermoso día! / Ahoj, přeji ti krásný den!
       </p>
 
@@ -76,21 +76,21 @@ export async function POST(req) {
         Puedes encontrar más lecciones y exámenes en / Více lekcí a testů najdete na <br>
         <a href="https://aprendercheco.com" target="_blank" style="color: #0073e6; text-decoration: none; font-weight: bold;">www.aprendercheco.com</a>
       </p>
-  
-      <p style="font-size: 14px; color: #888888;">
+   <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eeeeee;">
+  <p style="font-size: 14px; color: #888888;">
         Si ya no desea recibir estos correos electrónicos, puede cancelar la suscripción aquí: 
       </p>
 
-      <a href=https://aprendercheco.com/unsubscribe?email=${email}"" target="_blank"
-        style="display: inline-block; padding: 12px 24px; background-color: #d32f2f; color: #ffffff; text-decoration: none; font-weight: bold; border-radius: 4px; margin-top: 10px;">
+      <a href=https://aprendercheco.com/unsubscribe?email=${email} target="_blank"
+             style="display: inline-block; padding: 5px 10px; background-color: #d32f2f; color: #ffffff; text-decoration: none; font-size: 10px; border-radius: 4px; margin-top: 10px;">
         Cancelar suscripción
       </a>
       
       <hr style="margin-top: 30px; border: 0; border-top: 1px solid #eeeeee;">
 
       <p style="font-size: 12px; color: #888888; text-align: left;">
-        Este correo electrónico se envía a suscriptores de <strong>Aprender Checo</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br>
-        Tento e-mail je zasílán odběratelům <strong>Aprender Checo</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
+        Este correo electrónico se envía a suscriptores de <strong>aprendercheco.com</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br>
+        Tento e-mail je zasílán odběratelům <strong>aprendercheco.com</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
       </p>
       
       <p style="font-size: 12px; color: #888888; text-align: left;">

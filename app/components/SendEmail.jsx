@@ -210,7 +210,7 @@ function UserForm() {
           <span style={{ color: "#d32f2f" }}>Alešem </span>
         </h1>
 
-        <p style={{ color: "#666666", fontSize: "16px" }}>
+        <p style={{ color: "#666666", fontSize: "16px",marginBottom:"10px" }}>
           ¡Hola, te deseo un hermoso día! / Ahoj, přeji ti krásný den!
         </p>
 
@@ -249,7 +249,7 @@ function UserForm() {
           </a>
         </p>
 
-        <p style={{ fontSize: "14px", color: "#888888" }}>
+        <p style={{ fontSize: "14px", color: "#888888",marginTop:'80px' }}>
           Si ya no desea recibir estos correos electrónicos, puede cancelar la suscripción aquí:
         </p>
 
@@ -258,11 +258,12 @@ function UserForm() {
           target="_blank"
           style={{
             display: "inline-block",
-            padding: "12px 24px",
+            
             backgroundColor: "#d32f2f",
             color: "#ffffff",
             textDecoration: "none",
-            fontWeight: "bold",
+            fontSize: '10px',
+            padding: '4px',
             borderRadius: "4px",
             marginTop: "10px",
           }}
@@ -273,8 +274,8 @@ function UserForm() {
         <hr style={{ marginTop: "30px", border: "0", borderTop: "1px solid #eeeeee" }} />
 
         <p style={{ fontSize: "12px", color: "#888888", textAlign: "left" }}>
-          Este correo electrónico se envía a suscriptores de <strong>Aprender Checo</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br />
-          Tento e-mail je zasílán odběratelům <strong>Aprender Checo</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
+          Este correo electrónico se envía a suscriptores de <strong>aprendercheco.com</strong>. Si ha recibido este correo por error, puede darse de baja en cualquier momento. <br />
+          Tento e-mail je zasílán odběratelům <strong>aprendercheco.com</strong>. Pokud jste tento e-mail obdrželi omylem, můžete se kdykoli odhlásit.
         </p>
 
         <p style={{ fontSize: "12px", color: "#888888", textAlign: "left" }}>
